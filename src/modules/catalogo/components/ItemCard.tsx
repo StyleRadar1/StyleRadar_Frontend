@@ -4,6 +4,7 @@ import { ContactButton } from '@/modules/soporte/components/ContactButton'
 import { nitDeTienda, tiendaContacto } from '@/modules/soporte/utils/contacts'
 import { getStoreIdByName } from '../services/storePublicService'
 import type { ItemResponseDto } from '../types/item.dto'
+import { garmentFallbackUrl, onGarmentImgError } from '../utils/garmentFallback'
 import { isGarmentTryOnEligible } from '../utils/tryOnEligibility'
 
 const MAIN_PHOTO_MASK_STYLE: React.CSSProperties = {
@@ -18,7 +19,7 @@ const MAIN_PHOTO_MASK_STYLE: React.CSSProperties = {
 export function ItemCard({ item }: { item: ItemResponseDto }) {
   const storeName = item.tienda || item.marca || ''
   const storeRouteId = item.storeNit || item.almacenId || getStoreIdByName(storeName)
-  const imgPrincipal = item.imagen || item.fotografias?.[0] || ''
+  const imgPrincipal = item.imagen || item.fotografias?.[0] || garmentFallbackUrl(item.nombre || item.id, item.tipo)
 
   return (
     <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text)] shadow-sm transition duration-200 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-md">
@@ -33,8 +34,9 @@ export function ItemCard({ item }: { item: ItemResponseDto }) {
             src={imgPrincipal}
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            loading="eager"
             decoding="async"
+            onError={(e) => onGarmentImgError(e, item.nombre || item.id, item.tipo)}
             className="pointer-events-none absolute inset-0 h-full w-full scale-[1.4] object-cover opacity-100 blur-[32px] saturate-[1.15]"
           />
         )}
@@ -42,8 +44,9 @@ export function ItemCard({ item }: { item: ItemResponseDto }) {
         <img
           src={imgPrincipal}
           alt={item.nombre}
-          loading="lazy"
+          loading="eager"
           decoding="async"
+          onError={(e) => onGarmentImgError(e, item.nombre || item.id, item.tipo)}
           style={MAIN_PHOTO_MASK_STYLE}
           className="relative z-10 h-full w-full object-contain transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03]"
         />

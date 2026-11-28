@@ -136,7 +136,7 @@ export function CategoriesSection({ categories = STYLE_CATEGORIES, onSelectCateg
                 src={activeCategory.image}
                 alt={`Estilo ${activeCategory.name}`}
                 className="h-full w-full object-cover"
-                loading="lazy"
+                loading="eager"
               />
             ) : (
               /* Espacio reservado para foto editorial de Kevin (800x1000px, 4:5) */
@@ -214,7 +214,7 @@ export function CategoriesSection({ categories = STYLE_CATEGORIES, onSelectCateg
                 >
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[var(--sr-surface-raised)]">
                     {cat.image ? (
-                      <img src={cat.image} alt={cat.name} className="h-full w-full object-cover" loading="lazy" />
+                      <img src={cat.image} alt={cat.name} className="h-full w-full object-cover" loading="eager" />
                     ) : (
                       <div className="grid h-full w-full place-items-center bg-radial from-[var(--sr-surface-raised)] to-[var(--sr-surface)] text-base font-extrabold text-[var(--sr-accent-text)]">
                         {cat.num}

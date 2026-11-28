@@ -279,7 +279,7 @@ export function ClothingCycleSection({ onSelectPhase }: ClothingCycleSectionProp
                 className="flex items-center gap-4 rounded-xl border border-[var(--sr-border-subtle)] bg-[var(--sr-surface)] p-3 transition hover:translate-x-1 hover:border-[var(--sr-accent)]/40 hover:bg-[var(--sr-surface-raised)]"
               >
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-black/40">
-                  <img src={card.image} alt={card.title} className="h-full w-full object-cover" loading="lazy" />
+                  <img src={card.image} alt={card.title} className="h-full w-full object-cover" loading="eager" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h4 className="truncate text-sm font-bold text-[var(--sr-hero-text)]">{card.title}</h4>

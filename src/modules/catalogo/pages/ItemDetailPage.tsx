@@ -19,6 +19,7 @@ import { itemService } from '../services/itemService'
 import { ordenarTallas, tallasDeInventario } from '../utils/tallas'
 import { ITEMS } from '../mocks/items'
 import { getStoreIdByName } from '../services/storePublicService'
+import { onGarmentImgError } from '../utils/garmentFallback'
 import type { ItemResponseDto } from '../types/item.dto'
 import { isGarmentTryOnEligible } from '../utils/tryOnEligibility'
 import './ItemDetailPage.css'
@@ -397,8 +398,9 @@ export default function ItemDetailPage() {
                     src={imagenActiva || prenda.imagen}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
+                    onError={(e) => onGarmentImgError(e, prenda.nombre || prenda.id, prenda.tipo)}
                     className="pointer-events-none absolute inset-0 h-full w-full scale-[1.4] object-cover opacity-60 blur-[36px] saturate-[1.25]"
                   />
                   {/* Gradiente radial de luz editorial */}
@@ -469,6 +471,7 @@ export default function ItemDetailPage() {
                     <img
                       src={imagenActiva || prenda.imagen}
                       alt={`${prenda.nombre} - ${ANGLE_LABELS[indiceImagen] || 'vista de prenda'}`}
+                      onError={(e) => onGarmentImgError(e, prenda.nombre || prenda.id, prenda.tipo)}
                       data-zoom-active={zoomActivo ? 'true' : 'false'}
                       style={
                         zoomActivo
