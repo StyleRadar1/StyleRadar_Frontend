@@ -1,8 +1,9 @@
 .sr-inicio {
   margin: 0;
   max-width: 100%;
-  padding: clamp(1.5rem, 3vw, 2.5rem) 12rem 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 8vw, 12rem) 1rem;
   width: 100%;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   gap: clamp(2rem, 4.5vw, 3.25rem);
@@ -1248,6 +1249,9 @@ html[data-tema='claro'] .sr-inicio-fondo {
 }
 
 @media (max-width: 980px) {
+  .sr-inicio {
+    padding: 1.5rem 1.5rem 1rem;
+  }
   .sr-inicio-bento__header {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1262,6 +1266,9 @@ html[data-tema='claro'] .sr-inicio-fondo {
 }
 
 @media (max-width: 560px) {
+  .sr-inicio {
+    padding: 1.15rem 1rem 1rem;
+  }
   .sr-bento-subgrid,
   .sr-personal-duo-mini {
     grid-template-columns: 1fr;
