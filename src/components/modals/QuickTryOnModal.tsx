@@ -145,6 +145,7 @@ export function QuickTryOnModal({ isOpen, onClose, initialGarmentId, modo = 'mod
   /* Estado de la cámara y vista del maniquí */
   const [rotationAngle, setRotationAngle] = useState(0)
   const [zoomLevel, setZoomLevel] = useState(1)
+  const [stageExpanded, setStageExpanded] = useState(false)
   const [showFitMap, setShowFitMap] = useState(false)
   const [compareItem, setCompareItem] = useState<{ item: ItemResponseDto; size1: string; size2: string } | null>(null)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
@@ -917,7 +918,7 @@ export function QuickTryOnModal({ isOpen, onClose, initialGarmentId, modo = 'mod
         {/* =========================================================
             STAGE DERECHO: MANIQUÍ + CONTROLES DE CÁMARA
             ========================================================= */}
-        <section className="cz-stage-area" aria-label="Escenario del maniquí">
+        <section className={`cz-stage-area${stageExpanded ? ' is-expanded' : ''}`} aria-label="Escenario del maniquí">
           <div className="cz-espejo" aria-hidden="true" />
           <div className="cz-ambient-glow" aria-hidden="true" />
 
@@ -1063,6 +1064,24 @@ export function QuickTryOnModal({ isOpen, onClose, initialGarmentId, modo = 'mod
             <button type="button" className="cz-camera-zoom-btn" onClick={zoomOut} aria-label="Alejar maniquí" title="Alejar">−</button>
             <button type="button" className="cz-camera-reset-btn" onClick={resetCamera} title="Restablecer vista">
               Restablecer
+            </button>
+            <button
+              type="button"
+              className="cz-camera-zoom-btn cz-camera-expand-btn"
+              onClick={() => setStageExpanded((v) => !v)}
+              aria-label={stageExpanded ? 'Salir de vista ampliada' : 'Ampliar maniquí'}
+              aria-pressed={stageExpanded}
+              title={stageExpanded ? 'Reducir vista' : 'Ver solo maniquí en grande'}
+            >
+              {stageExpanded ? (
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              )}
             </button>
           </div>
 

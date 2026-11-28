@@ -59,6 +59,7 @@ export function TryOnPrivacyShield({ children, className = '', active = true }: 
 
     window.addEventListener('blur', onBlur)
     window.addEventListener('focus', onFocus)
+    window.addEventListener('pagehide', onBlur)
     document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('keydown', onKeyDown)
     window.addEventListener('keyup', onKeyDown)
@@ -67,6 +68,7 @@ export function TryOnPrivacyShield({ children, className = '', active = true }: 
       window.clearTimeout(timer)
       window.removeEventListener('blur', onBlur)
       window.removeEventListener('focus', onFocus)
+      window.removeEventListener('pagehide', onBlur)
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('keyup', onKeyDown)
@@ -80,6 +82,11 @@ export function TryOnPrivacyShield({ children, className = '', active = true }: 
       onDragStart={(e) => e.preventDefault()}
     >
       <style>{`
+        .sr-tryon-shield-root, .sr-tryon-shield-root img {
+          -webkit-touch-callout: none;
+          -webkit-user-select: none;
+          user-select: none;
+        }
         @media print {
           .sr-tryon-shield-root { display: none !important; }
         }
